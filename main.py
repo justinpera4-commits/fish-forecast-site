@@ -441,7 +441,23 @@ def results(state: State) -> Page:
 # ----------------------------------
 # PREVIOUS RESULTS PAGE
 # ----------------------------------
+def rating_color(rating: str) -> str:
+    """Choose a color based on the fishing rating."""
 
+    if rating == "Excellent":
+        return "#16803c"
+
+    elif rating == "Good":
+        return "#2784c7"
+
+    elif rating == "Fair":
+        return "#b7791f"
+
+    elif rating == "Poor":
+        return "#d05a32"
+
+    else:
+        return "#b83232"
 @route
 def previous_results(state: State) -> Page:
 
