@@ -446,14 +446,17 @@ def results(state: State) -> Page:
 def previous_results(state: State) -> Page:
 
     content = [
-        Header("Fishing History", style_color="#087e8b"),
-        Text("Your saved forecasts are shown below, newest first.")
+        Header("Previous Fishing Results",
+               style_color="#087e8b"),
+
+        Text("Your saved forecasts are shown below, newest first."),
+        LineBreak(),
+        LineBreak()
     ]
 
     if len(state.past_forecasts) == 0:
-        content.append(
-            Text("You do not have any previous forecasts yet.")
-        )
+
+        content.append(Text("You do not have any previous forecasts yet."))
 
     else:
         for number, forecast in enumerate(
@@ -462,33 +465,39 @@ def previous_results(state: State) -> Page:
             color = rating_color(forecast.rating)
 
             content.append(
-                Header("Forecast " + str(number), 3,
+                Header("Forecast " + str(number), 2,
                        style_color="#145374")
             )
 
             content.append(
                 Text("Fish Species: " + forecast.fish_species)
             )
+            content.append(LineBreak())
 
             content.append(
                 Text("Season: " + forecast.season)
             )
+            content.append(LineBreak())
 
             content.append(
                 Text("Time of Day: " + forecast.fishing_time)
             )
+            content.append(LineBreak())
 
             content.append(
                 Text("Temperature: " + str(forecast.temperature) + " F")
             )
+            content.append(LineBreak())
 
             content.append(
                 Text("Humidity: " + str(forecast.humidity) + "%")
             )
+            content.append(LineBreak())
 
             content.append(
                 Text("Wind Speed: " + str(forecast.wind_speed) + " MPH")
             )
+            content.append(LineBreak())
 
             content.append(
                 Text("Score: " + str(forecast.score) + " / 100",
@@ -496,28 +505,37 @@ def previous_results(state: State) -> Page:
                      style_font_size="20px",
                      style_font_weight="bold")
             )
+            content.append(LineBreak())
 
             content.append(
                 Text("Rating: " + forecast.rating,
                      style_color=color,
                      style_font_weight="bold")
             )
+            content.append(LineBreak())
 
             content.append(
                 Text(forecast.recommendation)
             )
 
-            # Space between each forecast
-            content.append(
-                Text(" ")
-            )
-            content.append(
-                Text(" ")
-            )
+            # Separate each forecast with extra space
+            content.append(LineBreak())
+            content.append(LineBreak())
+            content.append(LineBreak())
 
-    content.append(Button("Choose Another Fish", "fish_selection"))
-    content.append(Button("Clear History", "clear_history"))
-    content.append(Button("Home", "index"))
+    content.append(LineBreak())
+
+    content.append(
+        Button("Choose Another Fish", "fish_selection")
+    )
+
+    content.append(
+        Button("Clear History", "clear_history")
+    )
+
+    content.append(
+        Button("Home", "index")
+    )
 
     return Page(state, content)
 
