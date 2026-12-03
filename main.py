@@ -438,55 +438,83 @@ def results(state: State) -> Page:
     ])
 
 
-# ----------------------------------
 # PREVIOUS RESULTS PAGE
 # ----------------------------------
 
 @route
 def previous_results(state: State) -> Page:
 
-    content = [Header("Previous Fishing Results")]
+    content = [
+        Header("Fishing History", style_color="#087e8b"),
+        Text("Your saved forecasts are shown below, newest first.",
+             style_color="#555555")
+    ]
 
     if len(state.past_forecasts) == 0:
-
-        content.append("You have no previous forecasts.")
+        content.append(
+            Div(
+                "You do not have any previous forecasts yet.",
+                style_background_color="#eef8fb",
+                style_border="1px solid #8ac6c8",
+                style_border_radius="8px",
+                style_padding="14px"
+            )
+        )
 
     else:
+        # Show newest forecasts first
+        for number, forecast in enumerate(
+                reversed(state.past_forecasts), 1):
 
-        for forecast in state.past_forecasts:
-
-            content.append(/n)
-
-            content.append("Fish: " + forecast.fish_species)
-
-            content.append("Season: " + forecast.season)
-
-            content.append("Time: " + forecast.fishing_time)
+            color = rating_color(forecast.rating)
 
             content.append(
-                "Temperature: " + str(forecast.temperature) + " F")
+                Div(
+                    Header("Forecast " + str(number), 3,
+                           style_color="#145374"),
 
-            content.append(
-                "Humidity: " + str(forecast.humidity) + "%")
+                    Text(forecast.fish_species + " | "
+                         + forecast.season + " | "
+                         + forecast.fishing_time,
+                         style_font_weight="bold"),
 
-            content.append(
-                "Wind Speed: " + str(forecast.wind_speed) + " MPH")
+                    Text(str(forecast.temperature) + " F | "
+                         + str(forecast.humidity) + "% humidity | "
+                         + str(forecast.wind_speed) + " MPH wind",
+                         style_color="#555555"),
 
-            content.append(
-                "Score: " + str(forecast.score) + " / 100")
+                    Text("Score: " + str(forecast.score) + " / 100",
+                         style_color=color,
+                         style_font_size="20px",
+                         style_font_weight="bold"),
 
-            content.append("Rating: " + forecast.rating)
+                    Text("Rating: " + forecast.rating,
+                         style_color=color,
+                         style_font_weight="bold"),
 
-            content.append(forecast.recommendation)
+                    style_background_color="#f4f8fa",
+                    style_border="1px solid #c7d6df",
+                    style_border_left="5px solid " + color,
+                    style_border_radius="8px",
+                    style_padding="14px",
 
-    content.append(Button("Choose Another Fish", "fish_selection"))
+                    # Extra spacing between forecasts
+                    style_margin="30px 0"
+                )
+            )
+
+    content.append(
+        Button("Choose Another Fish", "fish_selection",
+               style_background_color="#087e8b",
+               style_color="white",
+               style_padding="10px",
+               style_border_radius="8px")
+    )
 
     content.append(Button("Clear History", "clear_history"))
-
     content.append(Button("Home", "index"))
 
     return Page(state, content)
-
 
 # ----------------------------------
 # CLEAR HISTORY
