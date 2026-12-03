@@ -455,7 +455,7 @@ def previous_results(state: State) -> Page:
 
         for forecast in state.past_forecasts:
 
-            content.append("--------------------")
+            content.append(/n)
 
             content.append("Fish: " + forecast.fish_species)
 
