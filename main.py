@@ -441,117 +441,83 @@ def results(state: State) -> Page:
 # ----------------------------------
 # PREVIOUS RESULTS PAGE
 # ----------------------------------
-def rating_color(rating: str) -> str:
-    """Choose a color based on the fishing rating."""
 
-    if rating == "Excellent":
-        return "#16803c"
-
-    elif rating == "Good":
-        return "#2784c7"
-
-    elif rating == "Fair":
-        return "#b7791f"
-
-    elif rating == "Poor":
-        return "#d05a32"
-
-    else:
-        return "#b83232"
 @route
 def previous_results(state: State) -> Page:
 
     content = [
-        Header("Previous Fishing Results",
-               style_color="#087e8b"),
-
-        Text("Your saved forecasts are shown below, newest first."),
+        Header("Previous Fishing Results"),
+        Text("Your saved forecasts, newest first."),
         LineBreak(),
         LineBreak()
     ]
 
     if len(state.past_forecasts) == 0:
 
-        content.append(Text("You do not have any previous forecasts yet."))
+        content.append(
+            Text("You do not have any previous forecasts yet.")
+        )
 
     else:
+
         for number, forecast in enumerate(
                 reversed(state.past_forecasts), 1):
 
-            color = rating_color(forecast.rating)
+            # Choose the rating color directly
+            if forecast.rating == "Excellent":
+                color = "#16803c"
+            elif forecast.rating == "Good":
+                color = "#2784c7"
+            elif forecast.rating == "Fair":
+                color = "#b7791f"
+            elif forecast.rating == "Poor":
+                color = "#d05a32"
+            else:
+                color = "#b83232"
 
             content.append(
-                Header("Forecast " + str(number), 2,
-                       style_color="#145374")
-            )
-
-            content.append(
-                Text("Fish Species: " + forecast.fish_species)
-            )
-            content.append(LineBreak())
-
-            content.append(
-                Text("Season: " + forecast.season)
-            )
-            content.append(LineBreak())
-
-            content.append(
-                Text("Time of Day: " + forecast.fishing_time)
+                Header("Forecast " + str(number))
             )
             content.append(LineBreak())
 
-            content.append(
-                Text("Temperature: " + str(forecast.temperature) + " F")
-            )
+            content.append(Text("Fish Species: " + forecast.fish_species))
             content.append(LineBreak())
 
-            content.append(
-                Text("Humidity: " + str(forecast.humidity) + "%")
-            )
+            content.append(Text("Season: " + forecast.season))
             content.append(LineBreak())
 
-            content.append(
-                Text("Wind Speed: " + str(forecast.wind_speed) + " MPH")
-            )
+            content.append(Text("Time of Day: " + forecast.fishing_time))
             content.append(LineBreak())
 
-            content.append(
-                Text("Score: " + str(forecast.score) + " / 100",
-                     style_color=color,
-                     style_font_size="20px",
-                     style_font_weight="bold")
-            )
+            content.append(Text(
+                "Temperature: " + str(forecast.temperature) + " F"))
             content.append(LineBreak())
 
-            content.append(
-                Text("Rating: " + forecast.rating,
-                     style_color=color,
-                     style_font_weight="bold")
-            )
+            content.append(Text(
+                "Humidity: " + str(forecast.humidity) + "%"))
             content.append(LineBreak())
 
-            content.append(
-                Text(forecast.recommendation)
-            )
+            content.append(Text(
+                "Wind Speed: " + str(forecast.wind_speed) + " MPH"))
+            content.append(LineBreak())
 
-            # Separate each forecast with extra space
+            content.append(Text(
+                "Score: " + str(forecast.score) + " / 100"))
+            content.append(LineBreak())
+
+            content.append(Text("Rating: " + forecast.rating))
+            content.append(LineBreak())
+
+            content.append(Text(forecast.recommendation))
+
+            # Separate forecasts
             content.append(LineBreak())
             content.append(LineBreak())
             content.append(LineBreak())
 
-    content.append(LineBreak())
-
-    content.append(
-        Button("Choose Another Fish", "fish_selection")
-    )
-
-    content.append(
-        Button("Clear History", "clear_history")
-    )
-
-    content.append(
-        Button("Home", "index")
-    )
+    content.append(Button("Choose Another Fish", "fish_selection"))
+    content.append(Button("Clear History", "clear_history"))
+    content.append(Button("Home", "index"))
 
     return Page(state, content)
 
